@@ -22,7 +22,6 @@ export function LegalZone() {
   return (
     <footer className={styles.zone}>
       <Container>
-        <p className={styles.signature}>{t('legalZone.signature')}</p>
         <div className={cx('mono', styles.inner)}>
           <p className={styles.copy}>{t('legalZone.copyright', { year })}</p>
           {socials.length > 0 && (

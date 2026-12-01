@@ -23,8 +23,8 @@ export function PartnersSignature() {
     <section className={styles.signature} aria-labelledby="partners-title">
       <Container className={styles.head}>
         <p className={cx('mono', styles.label)}>{t('partners.label')}</p>
-        <h2 id="partners-title" className={cx('display', styles.title)}>
-          {t('partners.title')}
+        <h2 id="partners-title" className={cx('display', styles.title, styles.quote)}>
+          {t('legalZone.signature')}
         </h2>
       </Container>
 

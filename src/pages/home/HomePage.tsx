@@ -258,7 +258,7 @@ export default function HomePage() {
       {/* 10 — Sponsoring */}
       <Section index="10" label={t('homePage.sponsorLabel')} tone="elevated" aria-labelledby="sponsor-title">
         <div className={styles.sponsor}>
-          <Heading id="sponsor-title" size="3xl">
+          <Heading id="sponsor-title" size="2xl">
             {t('homePage.sponsorTitle')}
           </Heading>
           <div className={styles.sponsorSide}>
