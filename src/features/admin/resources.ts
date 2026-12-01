@@ -62,6 +62,8 @@ export interface ResourceDef {
   singleton?: boolean;
   /** owner uniquement (gestion de l'équipe admin) */
   ownerOnly?: boolean;
+  /** Liste déroulante de filtre sur la liste : `column ilike 'option.*'` (ex. groupes i18n). */
+  groupFilter?: { column: string; label: { fr: string; en: string }; options: readonly string[] };
   fields: readonly FieldDef[];
 }
 
@@ -142,6 +144,39 @@ export const RESOURCES: readonly ResourceDef[] = [
       demoF,
     ],
   },
+  {
+    key: 'disciplines',
+    table: 'disciplines',
+    group: 'fights',
+    label: L('Disciplines', 'Disciplines'),
+    titleCol: 'name_fr',
+    listCols: ['name_fr', 'is_current', 'sort_order', 'status'],
+    searchCols: ['name_fr', 'name_en'],
+    defaultOrder: 'sort_order',
+    fields: [
+      slugF,
+      sortF,
+      { key: 'name', label: L('Nom', 'Name'), type: 'text', localized: true, required: true },
+      { key: 'is_current', label: L('Discipline actuelle', 'Current discipline'), type: 'checkbox', half: true },
+      { key: 'history', label: L('Historique', 'History'), type: 'richtext', localized: true },
+      { key: 'belt', label: L('Ceinture', 'Belt'), type: 'text', localized: true, half: true },
+      { key: 'results', label: L('Résultats', 'Results'), type: 'textarea', localized: true },
+      {
+        key: 'titles',
+        label: L('Titres (JSON)', 'Titles (JSON)'),
+        type: 'json',
+        hint: L('[{ "label": {"fr":"…","en":"…"}, "detail": {"fr":"…","en":"…"}|null }]', '[{ "label": {"fr":"…","en":"…"}, "detail": {"fr":"…","en":"…"}|null }]'),
+      },
+      {
+        key: 'stats',
+        label: L('Statistiques (JSON)', 'Stats (JSON)'),
+        type: 'json',
+        hint: L('[{ "label": {"fr":"…","en":"…"}, "value": "3V — 0D", "hint": {"fr":"…","en":"…"}|null }]', '[{ "label": {"fr":"…","en":"…"}, "value": "3W — 0L", "hint": {"fr":"…","en":"…"}|null }]'),
+      },
+      statusF,
+      demoF,
+    ],
+  },
   // ------------------------------------------------------------------ Actualités
   {
     key: 'actualites',
@@ -158,7 +193,16 @@ export const RESOURCES: readonly ResourceDef[] = [
       { key: 'category', label: L('Catégorie', 'Category'), type: 'select', options: ['news', 'fight', 'gym', 'commentary', 'partnership', 'press'], required: true, half: true },
       title(),
       { key: 'excerpt', label: L('Chapô', 'Excerpt'), type: 'textarea', localized: true },
-      { key: 'body', label: L('Corps de l’article', 'Body'), type: 'richtext', localized: true },
+      {
+        key: 'body',
+        label: L('Corps de l’article', 'Body'),
+        type: 'richtext',
+        localized: true,
+        hint: L(
+          'Markdown : ## titres, - listes, **gras**, ![légende](url) pour une image ou une vidéo (YouTube, Vimeo, Facebook, MP4) seule sur sa ligne',
+          'Markdown: ## headings, - lists, **bold**, ![caption](url) for an image or video (YouTube, Vimeo, Facebook, MP4) alone on its line',
+        ),
+      },
       { key: 'cover_url', label: L('Couverture (URL)', 'Cover (URL)'), type: 'url' },
       alt('cover_alt'),
       { key: 'author_name', label: L('Auteur', 'Author'), type: 'text', half: true },
@@ -186,7 +230,16 @@ export const RESOURCES: readonly ResourceDef[] = [
       { key: 'category', label: L('Catégorie', 'Category'), type: 'select', options: ['preparation', 'training', 'strength', 'endurance', 'technique', 'discipline', 'nutrition', 'advice'], required: true, half: true },
       title(),
       { key: 'excerpt', label: L('Chapô', 'Excerpt'), type: 'textarea', localized: true },
-      { key: 'body', label: L('Contenu', 'Body'), type: 'richtext', localized: true },
+      {
+        key: 'body',
+        label: L('Contenu', 'Body'),
+        type: 'richtext',
+        localized: true,
+        hint: L(
+          'Markdown : ## titres, - listes, **gras**, ![légende](url) pour une image ou une vidéo (YouTube, Vimeo, Facebook, MP4) seule sur sa ligne',
+          'Markdown: ## headings, - lists, **bold**, ![caption](url) for an image or video (YouTube, Vimeo, Facebook, MP4) alone on its line',
+        ),
+      },
       { key: 'cover_url', label: L('Visuel (URL)', 'Cover (URL)'), type: 'url' },
       alt('cover_alt'),
       { key: 'video_url', label: L('Vidéo (URL)', 'Video (URL)'), type: 'url' },
@@ -370,12 +423,33 @@ export const RESOURCES: readonly ResourceDef[] = [
       demoF,
     ],
   },
+  {
+    key: 'broadcasts',
+    table: 'broadcasts',
+    group: 'media',
+    label: L('Passages TV / radio', 'TV / radio appearances'),
+    titleCol: 'show_fr',
+    listCols: ['show_fr', 'kind', 'broadcaster', 'broadcast_on', 'status'],
+    searchCols: ['show_fr', 'show_en', 'broadcaster'],
+    defaultOrder: 'sort_order',
+    fields: [
+      slugF,
+      sortF,
+      { key: 'kind', label: L('Type', 'Kind'), type: 'select', options: ['tv', 'radio'], required: true, half: true },
+      { key: 'show', label: L('Émission / passage', 'Show / segment'), type: 'text', localized: true, required: true },
+      { key: 'broadcaster', label: L('Diffuseur', 'Broadcaster'), type: 'text', half: true },
+      { key: 'broadcast_on', label: L('Date de diffusion', 'Air date'), type: 'date', half: true },
+      { key: 'url', label: L('Lien (replay / émission)', 'Link (replay / show)'), type: 'url', half: true },
+      statusF,
+      demoF,
+    ],
+  },
   // ------------------------------------------------------------------ Sponsors
   {
     key: 'formules-sponsors',
     table: 'sponsorship_packages',
     group: 'sponsors',
-    label: L('Formules sponsors', 'Sponsorship packages'),
+    label: L('Formules partenariat', 'Partnership packages'),
     titleCol: 'name_fr',
     listCols: ['name_fr', 'tier', 'price_cents', 'sort_order', 'status'],
     searchCols: ['name_fr', 'name_en'],

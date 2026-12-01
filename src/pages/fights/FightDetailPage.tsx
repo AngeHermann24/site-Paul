@@ -46,7 +46,7 @@ export default function FightDetailPage() {
           title={t('fight.notFoundTitle')}
           body={t('fight.notFoundBody')}
           action={
-            <Button to={to('fights')} variant="ghost" icon={<ArrowLeft size={18} aria-hidden="true" />}>
+            <Button to={to('champion')} variant="ghost" icon={<ArrowLeft size={18} aria-hidden="true" />}>
               {t('fight.back')}
             </Button>
           }
@@ -160,7 +160,7 @@ export default function FightDetailPage() {
       </DataState>
 
       <Section spacing="tight">
-        <Button to={to('fights')} variant="ghost" icon={<ArrowLeft size={18} aria-hidden="true" />}>
+        <Button to={to('champion')} variant="ghost" icon={<ArrowLeft size={18} aria-hidden="true" />}>
           {t('fight.back')}
         </Button>
       </Section>

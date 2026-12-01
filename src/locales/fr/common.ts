@@ -3,10 +3,10 @@ import sections from './sections';
 const fr = {
   ...sections,
   meta: {
-    siteName: 'PAUL — Official',
-    defaultTitle: 'PAUL — Boxeur, Paul Gym & Commentateur sportif',
+    siteName: 'Paul La Légende — Official',
+    defaultTitle: 'Paul La Légende — Boxeur, Aura Gym, Commentateur sportif & Conférencier',
     defaultDescription:
-      'Site officiel de PAUL : boxeur, propriétaire de Paul Gym et commentateur sportif. Combats, entraînement, salle, booking et partenariats.',
+      'Site officiel de Paul La Légende : boxeur, préparateur physique, commentateur sportif et conférencier. Combats, entraînement, salle, booking et partenariats.',
   },
   a11y: {
     skipToContent: 'Aller au contenu',
@@ -16,7 +16,7 @@ const fr = {
     languageSwitcher: 'Choisir la langue',
     currentLanguage: 'Langue actuelle : {{lang}}',
     switchTo: 'Passer en {{lang}}',
-    home: 'PAUL — accueil',
+    home: 'Paul La Légende — accueil',
     legalNav: 'Informations légales',
     social: 'Réseaux sociaux',
   },
@@ -26,14 +26,16 @@ const fr = {
   },
   nav: {
     home: 'Accueil',
-    champion: 'Champion',
+    champion: 'Le champion',
+    coach: 'Le coach',
+    consultant: 'Le consultant',
     fights: 'Combats',
     performance: 'Performance',
-    gym: 'Paul Gym',
+    gym: 'Aura Gym',
     commentator: 'Commentateur',
     news: 'Actualités',
     media: 'Médias',
-    sponsors: 'Sponsors',
+    sponsors: 'Partenariats',
     contact: 'Contact',
     legal: 'Mentions légales',
     privacy: 'Confidentialité',
@@ -43,21 +45,26 @@ const fr = {
   },
   roles: {
     boxer: 'Boxeur',
-    gymOwner: 'Propriétaire de salle',
+    gymOwner: 'Préparateur physique',
     commentator: 'Commentateur sportif',
+    boxerPro: 'Boxeur professionnel',
+    physicalPrep: 'Préparateur physique',
+    speaker: 'Conférencier',
   },
   cta: {
     becomePartner: 'Devenir partenaire',
-    bookCommentator: 'Booker Paul',
+    bookCommentator: 'Booker Paul La Légende',
     joinGym: "Rejoindre la salle",
     discover: 'Découvrir',
     backHome: "Retour à l'accueil",
   },
   pages: {
-    champion: { title: 'Champion', intro: 'Biographie, parcours, philosophie et palmarès.' },
+    champion: { title: 'Le champion', intro: 'Biographie, parcours, philosophie et palmarès.' },
+    coach: { title: 'Le coach', intro: 'Préparation physique, coaching et Aura Gym.' },
+    consultant: { title: 'Le consultant', intro: 'Commentateur sportif et conférencier : expérience, événements, extraits et booking.' },
     fights: { title: 'Combats', intro: 'Statistiques de carrière et fiches de combat.' },
     performance: { title: 'Performance', intro: 'Préparation, force, endurance, technique, discipline.' },
-    gym: { title: 'Paul Gym', intro: 'La salle : disciplines, cours, coachs, horaires et formules.' },
+    gym: { title: 'Aura Gym', intro: 'La salle : disciplines, cours, coachs, horaires et formules.' },
     commentator: { title: 'Commentateur', intro: 'Expérience, événements, extraits et booking.' },
     news: { title: 'Actualités', intro: 'Le magazine officiel.' },
     media: { title: 'Médias', intro: 'Photos et vidéos officielles.' },
@@ -66,7 +73,7 @@ const fr = {
       intro:
         'Construisons ensemble des partenariats qui donnent de la visibilité, de l’impact et de nouvelles perspectives au sport.',
     },
-    contact: { title: 'Contact', intro: 'Professionnels, médias, booking, sponsoring, salle.' },
+    contact: { title: 'Contact', intro: 'Professionnels, médias, booking, partenariats, salle.' },
     legal: { title: 'Mentions légales', intro: 'Informations légales du site.' },
     privacy: { title: 'Confidentialité', intro: 'Politique de confidentialité et données personnelles.' },
     cookies: { title: 'Cookies', intro: 'Utilisation des cookies et traceurs.' },
@@ -78,14 +85,15 @@ const fr = {
   home: {
     eyebrow: 'Official Boxing & Sports Experience',
     tagline: 'Discipline. Puissance. Intensité.',
-    activities: 'Trois activités',
-    activitiesTitle: 'Un homme.\nTrois rings.',
+    heroSub: 'LA LÉGENDE',
+    activities: 'Quatre activités',
+    activitiesTitle: 'Un homme.\nQuatre rings.',
     manifestoLabel: 'Manifeste',
     manifesto:
       "Trois rings. Une seule exigence : la discipline. Round après round, sur le ring, dans la salle et derrière le micro, jusqu'à la dernière cloche.",
   },
   hero: {
-    srTitle: 'PAUL — Boxeur, propriétaire de salle et commentateur sportif',
+    srTitle: 'Paul La Légende — Boxeur, préparateur physique, commentateur sportif et conférencier',
     scroll: 'Défiler',
     scrollHint: 'Faire défiler vers le contenu',
   },
@@ -99,7 +107,7 @@ const fr = {
   },
   media: {
     placeholder: 'Média officiel à venir',
-    placeholderAlt: 'Emplacement réservé à une photo officielle de Paul',
+    placeholderAlt: 'Emplacement réservé à une photo officielle de Paul La Légende',
   },
   notFound: {
     code: '404',
@@ -112,7 +120,8 @@ const fr = {
     reload: 'Recharger',
   },
   legalZone: {
-    copyright: '© {{year}} PAUL. Tous droits réservés.',
+    copyright: '© {{year}} Paul La Légende. Tous droits réservés.',
+    signature: '« Ne jamais perdre l’objectif de vue. »',
   },
 } as const;
 

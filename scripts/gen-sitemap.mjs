@@ -24,7 +24,7 @@ if (!siteUrl) {
 }
 const base = siteUrl.replace(/\/+$/, '');
 
-const STATIC_ROUTES = ['', 'champion', 'combats', 'performance', 'gym', 'commentateur', 'actualites', 'medias', 'sponsors', 'contact', 'mentions-legales', 'confidentialite', 'cookies'];
+const STATIC_ROUTES = ['', 'champion', 'coach', 'consultant', 'actualites', 'medias', 'partenariat', 'contact', 'mentions-legales', 'confidentialite', 'cookies'];
 const langs = ['fr', 'en'];
 const today = new Date().toISOString().slice(0, 10);
 

@@ -7,7 +7,7 @@ import type { AchievementKind } from '@/types/domain';
 type L = { fr: string; en: string };
 
 export const LOCAL_PROFILE = {
-  displayName: 'PAUL',
+  displayName: 'PAUL LA LÉGENDE',
   fullName: 'Paul Kouame Yao',
   nickname: { fr: 'La Légende', en: 'The Legend' } satisfies L,
   weightClass: '79 kg',
@@ -26,6 +26,10 @@ export const LOCAL_PROFILE = {
   commentatorBio: {
     fr: 'En parallèle de sa carrière d’athlète, Paul est commentateur officiel de l’AML (African MMA League), diffusée sur Life TV et RTI 3 (La 3).\n\nIl partage son expertise lors des plus grands événements de MMA en Afrique de l’Ouest.',
     en: 'Alongside his athletic career, Paul is the official commentator of the AML (African MMA League), broadcast on Life TV and RTI 3 (La 3).\n\nHe shares his expertise at the biggest MMA events in West Africa.',
+  } satisfies L,
+  philosophy: {
+    fr: '*« Ne jamais perdre l’objectif de vue. »*',
+    en: '*“Never lose sight of the goal.”*',
   } satisfies L,
   discipline: {
     fr: 'Ceinture noire 3e dan en karaté, triple champion de Côte d’Ivoire.\n\nExpérience en :\n\n- Kickboxing\n- Full Contact\n- Krav Maga\n- Boxe française',

@@ -2,6 +2,13 @@
   margin-bottom: var(--space-7);
 }
 
+.lead {
+  max-width: 62ch;
+  margin-bottom: var(--space-7);
+  color: var(--grey-300);
+  font-size: var(--fs-md);
+}
+
 .pillars {
   display: grid;
   gap: var(--space-9);

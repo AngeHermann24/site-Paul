@@ -1,3 +1,4 @@
+import { LOCAL_PACKAGES } from '@/config/sponsorPackages';
 import { LOCAL_SPONSORS } from '@/config/sponsors';
 import { publicStorageUrl } from '@/integrations/supabase/client';
 import type { Lang } from '@/routes/paths';
@@ -73,9 +74,24 @@ export async function listSponsorshipPackages(lang: Lang): Promise<ServiceResult
     if (!allowDemoContent) q = q.eq('is_demo', false);
     return q.order('sort_order');
   });
-  if (res.error) return res;
+  const rows = res.error || !res.data ? [] : res.data.filter((r) => !r.is_demo);
+  if (rows.length === 0) {
+    return success(
+      LOCAL_PACKAGES.map((p) => ({
+        id: `local-${p.slug}`,
+        slug: p.slug,
+        tier: p.tier,
+        name: pick(lang, p.name.fr, p.name.en),
+        description: p.description ? pick(lang, p.description.fr, p.description.en) : null,
+        benefits: pick(lang, p.benefits.fr, p.benefits.en),
+        priceCents: p.priceCents,
+        currency: p.currency,
+        isFeatured: p.isFeatured,
+      })),
+    );
+  }
   return success(
-    res.data.map((r) => ({
+    rows.map((r) => ({
       id: r.id,
       slug: r.slug,
       tier: r.tier as SponsorTier,

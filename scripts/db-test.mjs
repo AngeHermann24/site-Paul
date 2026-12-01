@@ -80,7 +80,7 @@ const rls = await db.query(
   `select c.relname, c.relrowsecurity from pg_class c join pg_namespace n on n.oid = c.relnamespace
    where n.nspname = 'public' and c.relkind = 'r' order by 1`,
 );
-ok(rls.rows.length === 20, `20 tables dans public (trouvé ${rls.rows.length})`);
+ok(rls.rows.length === 23, `23 tables dans public (trouvé ${rls.rows.length})`);
 ok(rls.rows.every((r) => r.relrowsecurity), 'RLS activée sur toutes les tables', rls.rows.filter((r) => !r.relrowsecurity).map((r) => r.relname).join(', '));
 
 const definer = await db.query(

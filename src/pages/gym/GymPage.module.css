@@ -36,7 +36,14 @@
 }
 
 .serviceLevel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   color: var(--red-400);
+}
+
+.servicesCta {
+  margin-top: var(--space-7);
 }
 
 .serviceTitle {

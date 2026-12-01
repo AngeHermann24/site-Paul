@@ -10,7 +10,7 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
   return (
     <Link to={to('home')} className={cx(styles.logo, className)} aria-label={t('a11y.home')} data-cursor="link" onClick={onClick}>
       <span className={cx('display', styles.word)} aria-hidden="true">
-        PAUL
+        PAUL LA LÉGENDE
       </span>
       <span className={styles.mark} aria-hidden="true" />
     </Link>

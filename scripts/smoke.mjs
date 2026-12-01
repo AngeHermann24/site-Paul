@@ -24,13 +24,11 @@ const executablePath = [
 const ROUTES = [
   '',
   'champion',
-  'combats',
-  'performance',
-  'gym',
-  'commentateur',
+  'coach',
+  'consultant',
   'actualites',
   'medias',
-  'sponsors',
+  'partenariat',
   'contact',
   'mentions-legales',
   'confidentialite',
@@ -79,14 +77,14 @@ for (const vp of VIEWPORTS) {
       const status = problems.length ? 'FAIL' : 'ok  ';
       console.log(`${status} [${vp.name}] ${url} — "${info.title}"${problems.length ? `\n      ${problems.join('\n      ')}` : ''}`);
       if (problems.length) failures.push(url);
-      if (r === '' || r === 'route-inexistante' || r === 'sponsors') {
+      if (r === '' || r === 'route-inexistante' || r === 'partenariat') {
         await page.screenshot({ path: `${OUT}/${vp.name}-${lang}-${r || 'home'}.png` });
       }
     }
   }
 
   // Sélecteur de langue : conserve la page courante.
-  await page.goto(`${BASE}/fr/gym`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/fr/coach`, { waitUntil: 'networkidle' });
   if (vp.name === 'mobile') {
     await page.getByRole('button', { name: /ouvrir le menu/i }).click();
     await page.waitForTimeout(900);
@@ -98,8 +96,8 @@ for (const vp of VIEWPORTS) {
   } else {
     await page.getByRole('link', { name: /passer en english/i }).first().click();
   }
-  await page.waitForURL(`${BASE}/en/gym`);
-  console.log(`ok   [${vp.name}] switch langue /fr/gym → ${new URL(page.url()).pathname}`);
+  await page.waitForURL(`${BASE}/en/coach`);
+  console.log(`ok   [${vp.name}] switch langue /fr/coach → ${new URL(page.url()).pathname}`);
   await context.close();
 }
 

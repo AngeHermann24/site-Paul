@@ -304,6 +304,57 @@ export type Database = {
           },
         ]
       }
+      broadcasts: {
+        Row: {
+          id: string
+          slug: string
+          sort_order: number
+          kind: string
+          show_fr: string
+          show_en: string
+          broadcaster: string | null
+          broadcast_on: string | null
+          url: string | null
+          status: string
+          is_demo: boolean
+          created_at: string
+          updated_at: string
+          created_by: string | null
+        }
+        Insert: {
+          id?: string
+          slug: string
+          sort_order?: number
+          kind: string
+          show_fr: string
+          show_en: string
+          broadcaster?: string | null
+          broadcast_on?: string | null
+          url?: string | null
+          status?: string
+          is_demo?: boolean
+          created_at?: string
+          updated_at?: string
+          created_by?: string | null
+        }
+        Update: {
+          id?: string
+          slug?: string
+          sort_order?: number
+          kind?: string
+          show_fr?: string
+          show_en?: string
+          broadcaster?: string | null
+          broadcast_on?: string | null
+          url?: string | null
+          status?: string
+          is_demo?: boolean
+          created_at?: string
+          updated_at?: string
+          created_by?: string | null
+        }
+        Relationships: []
+      }
       commentary_events: {
         Row: {
           id: string
@@ -493,6 +544,72 @@ export type Database = {
           email_notification_error?: string | null
           created_at?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      disciplines: {
+        Row: {
+          id: string
+          slug: string
+          sort_order: number
+          name_fr: string
+          name_en: string
+          is_current: boolean
+          history_fr: string | null
+          history_en: string | null
+          belt_fr: string | null
+          belt_en: string | null
+          results_fr: string | null
+          results_en: string | null
+          titles: Json
+          stats: Json
+          status: string
+          is_demo: boolean
+          created_at: string
+          updated_at: string
+          created_by: string | null
+        }
+        Insert: {
+          id?: string
+          slug: string
+          sort_order?: number
+          name_fr: string
+          name_en: string
+          is_current?: boolean
+          history_fr?: string | null
+          history_en?: string | null
+          belt_fr?: string | null
+          belt_en?: string | null
+          results_fr?: string | null
+          results_en?: string | null
+          titles?: Json
+          stats?: Json
+          status?: string
+          is_demo?: boolean
+          created_at?: string
+          updated_at?: string
+          created_by?: string | null
+        }
+        Update: {
+          id?: string
+          slug?: string
+          sort_order?: number
+          name_fr?: string
+          name_en?: string
+          is_current?: boolean
+          history_fr?: string | null
+          history_en?: string | null
+          belt_fr?: string | null
+          belt_en?: string | null
+          results_fr?: string | null
+          results_en?: string | null
+          titles?: Json
+          stats?: Json
+          status?: string
+          is_demo?: boolean
+          created_at?: string
+          updated_at?: string
+          created_by?: string | null
         }
         Relationships: []
       }
@@ -1364,6 +1481,33 @@ export type Database = {
           gym_story_en?: string | null
           gym_hero_video_url?: string | null
           gym_hero_poster_url?: string | null
+        }
+        Relationships: []
+      }
+      site_texts: {
+        Row: {
+          id: string
+          key: string
+          value_fr: string | null
+          value_en: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          key: string
+          value_fr?: string | null
+          value_en?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          key?: string
+          value_fr?: string | null
+          value_en?: string | null
+          status?: string
+          updated_at?: string
         }
         Relationships: []
       }

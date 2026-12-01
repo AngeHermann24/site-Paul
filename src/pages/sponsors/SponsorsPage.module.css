@@ -320,3 +320,23 @@
     grid-column: 2;
   }
 }
+
+.packagesNote {
+  margin-top: var(--space-6);
+  color: var(--grey-300);
+}
+
+.dossier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.dossierLead {
+  color: var(--grey-300);
+  max-width: 46ch;
+}

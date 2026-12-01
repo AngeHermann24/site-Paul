@@ -18,6 +18,8 @@
     "smoke": "node scripts/smoke.mjs",
     "db:test": "node scripts/db-test.mjs",
     "db:types": "node scripts/gen-db-types.mjs",
+    "db:pull": "node scripts/prisma-pull.mjs",
+    "db:push": "node scripts/db-push.mjs",
     "test:admin": "node scripts/test-admin.mjs",
     "sitemap": "node scripts/gen-sitemap.mjs",
     "a11y": "node scripts/a11y-check.mjs"
@@ -43,14 +45,21 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.16",
+    "@electric-sql/pglite-socket": "^0.2.20",
     "@types/node": "^24.0.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
     "jsdom": "^25.0.1",
+    "pg": "^8.23.1",
     "playwright-core": "^1.65.1",
+    "prisma": "^7.10.1",
     "typescript": "7.0.2",
     "vite": "8.3.8",
     "vitest": "^5.1.0"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true
   }
 }

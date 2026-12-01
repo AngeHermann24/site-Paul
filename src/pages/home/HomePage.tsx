@@ -30,10 +30,15 @@ import { Hero } from '@/features/home/Hero/Hero';
 import { personJsonLd } from '@/utils/jsonLd';
 import styles from './HomePage.module.css';
 
-const ACTIVITIES: ReadonlyArray<{ key: RouteKey; role: 'boxer' | 'gymOwner' | 'commentator'; index: string }> = [
-  { key: 'champion', role: 'boxer', index: '01' },
-  { key: 'gym', role: 'gymOwner', index: '02' },
-  { key: 'commentator', role: 'commentator', index: '03' },
+const ACTIVITIES: ReadonlyArray<{
+  key: RouteKey;
+  role: 'boxerPro' | 'physicalPrep' | 'commentator' | 'speaker';
+  index: string;
+}> = [
+  { key: 'champion', role: 'boxerPro', index: '01' },
+  { key: 'coach', role: 'physicalPrep', index: '02' },
+  { key: 'consultant', role: 'commentator', index: '03' },
+  { key: 'contact', role: 'speaker', index: '04' },
 ];
 
 export default function HomePage() {
@@ -75,7 +80,7 @@ export default function HomePage() {
             placeholderLabel={t('media.placeholder')}
             ratio="4 / 5"
             className={styles.portrait}
-            overlay={<span className={cx('mono', styles.tag)}>PAUL / 01</span>}
+            overlay={<span className={cx('mono', styles.tag)}>PAUL LA LÉGENDE / 01</span>}
           />
         </div>
       </Section>
@@ -106,7 +111,7 @@ export default function HomePage() {
         </DataState>
       </Section>
 
-      {/* 03 — Trois activités */}
+      {/* 03 — Quatre activités */}
       <Section index="03" label={t('home.activities')} aria-labelledby="activities-title">
         <Heading id="activities-title" size="3xl" className={styles.blockTitle}>
           {t('home.activitiesTitle')}
@@ -146,7 +151,7 @@ export default function HomePage() {
               {(fight) => fight && <FightCard fight={fight} variant="feature" headingLevel="h2" />}
             </DataState>
           </div>
-          <Button to={to('fights')} variant="ghost">
+          <Button to={to('champion')} variant="ghost">
             {t('fight.back')}
           </Button>
         </div>
@@ -167,7 +172,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 06 — Paul Gym */}
+      {/* 06 — Aura Gym */}
       <Section index="06" label={t('homePage.gymLabel')} tone="elevated" aria-labelledby="gym-title">
         <div className={styles.split}>
           <div className={styles.splitText}>
@@ -176,7 +181,7 @@ export default function HomePage() {
             </Heading>
             <p className={styles.lead}>{settings?.gym.story ? settings.gym.story.split('\n')[0] : t('homePage.gymBody')}</p>
             <div className={styles.ctaRow}>
-              <Button to={to('gym')} variant="primary">
+              <Button to={to('coach')} variant="primary">
                 {t('cta.joinGym')}
               </Button>
             </div>
@@ -198,7 +203,7 @@ export default function HomePage() {
               {t('homePage.commentatorTitle')}
             </Heading>
             <p className={styles.lead}>{t('homePage.commentatorBody')}</p>
-            <Button to={to('commentator')} variant="primary">
+            <Button to={to('consultant')} variant="primary">
               {t('cta.bookCommentator')}
             </Button>
           </div>

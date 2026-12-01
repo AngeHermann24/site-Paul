@@ -1,0 +1,33 @@
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--line);
+  color: var(--grey-300);
+  opacity: 0.65;
+  transition:
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    opacity var(--dur-fast) ease;
+}
+
+/* Logo en gris au repos, couleurs de marque au survol — comme les partenaires. */
+.badge svg {
+  display: block;
+  filter: grayscale(1) brightness(1.6);
+  transition: filter var(--dur-base) ease;
+}
+
+.badge:hover,
+.badge:focus-visible {
+  color: var(--white);
+  border-color: var(--red-600);
+  opacity: 1;
+}
+
+.badge:hover svg,
+.badge:focus-visible svg {
+  filter: none;
+}

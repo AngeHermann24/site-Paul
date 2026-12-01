@@ -25,7 +25,7 @@ export function Seo({ title, description, image, type = 'website', jsonLd, noind
   const origin = env.siteUrl || (typeof window !== 'undefined' ? window.location.origin : '');
 
   const siteName = t('meta.siteName');
-  const fullTitle = title ? `${title} — PAUL` : t('meta.defaultTitle');
+  const fullTitle = title ? `${title} — Paul La Légende` : t('meta.defaultTitle');
   const desc = description ?? t('meta.defaultDescription');
   const canonical = `${origin}${pathname}`;
   const ogImage = image ? (image.startsWith('http') ? image : `${origin}${image}`) : undefined;

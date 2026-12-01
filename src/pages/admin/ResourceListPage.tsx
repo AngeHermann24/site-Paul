@@ -21,6 +21,7 @@ export default function ResourceListPage() {
   const res = resourceByKey(key);
 
   const [search, setSearch] = useState('');
+  const [group, setGroup] = useState('');
   const [offset, setOffset] = useState(0);
   const [rows, setRows] = useState<AdminRow[] | null>(null);
   const [total, setTotal] = useState(0);
@@ -32,6 +33,8 @@ export default function ResourceListPage() {
     const r = await adminList(res.table, {
       search,
       searchCols: res.searchCols,
+      prefix: group || undefined,
+      prefixCol: res.groupFilter?.column,
       order: res.defaultOrder,
       ascending: res.ascending,
       offset,
@@ -44,7 +47,7 @@ export default function ResourceListPage() {
     }
     setRows(r.data.rows);
     setTotal(r.data.total);
-  }, [res, search, offset]);
+  }, [res, search, group, offset]);
 
   useEffect(() => {
     void load();
@@ -67,11 +70,28 @@ export default function ResourceListPage() {
           + {t('admin.list.new')}
         </Link>
       </div>
-      {res.searchCols && (
+      {(res.searchCols || res.groupFilter) && (
         <div className={styles.toolbar}>
-          <div className={styles.search}>
-            <input type="search" className={styles.input} placeholder={t('admin.list.search')} value={search} onChange={(e) => (setSearch(e.target.value), setOffset(0))} aria-label={t('admin.list.search')} />
-          </div>
+          {res.groupFilter && (
+            <select
+              className={styles.input}
+              value={group}
+              onChange={(e) => (setGroup(e.target.value), setOffset(0))}
+              aria-label={res.groupFilter.label[lang]}
+            >
+              <option value="">{t('admin.list.all')}</option>
+              {res.groupFilter.options.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))}
+            </select>
+          )}
+          {res.searchCols && (
+            <div className={styles.search}>
+              <input type="search" className={styles.input} placeholder={t('admin.list.search')} value={search} onChange={(e) => (setSearch(e.target.value), setOffset(0))} aria-label={t('admin.list.search')} />
+            </div>
+          )}
         </div>
       )}
       {error ? (

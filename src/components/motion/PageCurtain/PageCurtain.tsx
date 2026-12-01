@@ -55,7 +55,7 @@ export function PageCurtain({ ref }: { ref: Ref<PageCurtainHandle> }) {
         <span className={styles.mask}>
           <span ref={label} data-label="" className={cx('display', styles.label)} style={{ transform: 'translateY(105%)' }} />
         </span>
-        <span className={cx('mono', styles.meta)}>PAUL — OFFICIAL</span>
+        <span className={cx('mono', styles.meta)}>PAUL LA LÉGENDE — OFFICIAL</span>
       </div>
     </div>
   );

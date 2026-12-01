@@ -94,7 +94,7 @@ function Shell() {
     }
 
     const routeKey = routeKeyOf(viewKey);
-    const label = routeKey === 'home' ? 'PAUL' : routeKey ? t(`nav.${routeKey}`) : t('notFound.code');
+    const label = routeKey === 'home' ? 'Paul La Légende' : routeKey ? t(`nav.${routeKey}`) : t('notFound.code');
 
     void (async () => {
       await handle.cover(label);

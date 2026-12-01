@@ -154,3 +154,34 @@ npm test          # couche services (requêtes PostgREST générées, mode non c
 `auth.uid()` et `storage` de Supabase. Il ne doit jamais être exécuté sur un vrai projet.
 Une fois le projet créé, refaire un contrôle réel : se connecter en anon (site public) et
 vérifier qu'un brouillon n'apparaît pas.
+
+## 8. Prisma ↔ Supabase (inspection de la base)
+
+`prisma/schema.prisma` est **généré par introspection** — il n'est jamais édité à la main.
+Deux modes :
+
+| Commande | Base introspectée | Clé requise |
+|---|---|---|
+| `npm run db:pull` | PGlite + migrations locales (hors ligne, fidèle au dépôt) | aucune |
+| `npx prisma db pull` | **vraie base Supabase** via `DATABASE_URL` | chaîne Postgres |
+
+### Connecter Prisma à la base de production
+
+1. Supabase Dashboard → **Project Settings → Database → Connection string**.
+2. Copier la chaîne **Session pooler** (port `5432`, utilisateur `postgres.<ref>`)
+   — éviter le *Transaction pooler* (`6543`, prévu serverless) et la connexion
+   directe si elle est en IPv6 uniquement.
+3. Remplacer `[YOUR-PASSWORD]` par le mot de passe DB et coller dans `.env.local` :
+
+   ```
+   DATABASE_URL=postgresql://postgres.<ref>:<mot-de-passe>@aws-0-<region>.pooler.supabase.com:5432/postgres
+   ```
+
+4. `npx prisma db pull` → régénère `prisma/schema.prisma` depuis la base réelle.
+   `git diff prisma/schema.prisma` permet de vérifier que prod = migrations.
+5. `npx prisma studio` → navigateur de données local (lecture/édition).
+
+> ⚠️ `db pull` **réécrit** `schema.prisma` (les commentaires sont perdus) et ne
+> modélise ni RLS, ni fonctions, ni triggers — les migrations SQL restent la
+> source de vérité du DDL. `DATABASE_URL` contient le mot de passe DB :
+> `.env.local` est gitignoré, ne jamais la committer ni l'exposer au frontend.

@@ -1,3 +1,4 @@
+import { LOCAL_SOCIALS } from '@/config/settings';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { publicStorageUrl } from '@/integrations/supabase/client';
 import type { Lang } from '@/routes/paths';
@@ -5,7 +6,7 @@ import type { AudienceMetric } from '@/types/domain';
 import { pick, run, success, type ServiceResult } from './_shared';
 
 export interface SocialLink {
-  network: 'instagram' | 'youtube' | 'tiktok' | 'x' | 'facebook' | 'linkedin';
+  network: 'instagram' | 'youtube' | 'tiktok' | 'x' | 'facebook' | 'linkedin' | 'linktree';
   url: string;
 }
 
@@ -100,7 +101,50 @@ export function mapSettings(row: Tables<'site_settings'>, lang: Lang): SiteSetti
   };
 }
 
+/** Réglages par défaut quand la base est absente : seuls les champs « réels » sont remplis. */
+function localSettings(_lang: Lang): SiteSettings {
+  return {
+    siteName: 'Paul La Légende — Official',
+    contactEmail: null,
+    contactPhone: null,
+    bookingEmail: null,
+    gym: {
+      name: 'Aura Gym',
+      address: null,
+      postalCode: null,
+      city: null,
+      country: null,
+      latitude: null,
+      longitude: null,
+      mapsUrl: null,
+      openingHours: null,
+      story: null,
+      heroVideo: null,
+      heroPoster: null,
+    },
+    socials: [...LOCAL_SOCIALS],
+    seo: { title: null, description: null, ogImage: null },
+    logoUrl: null,
+    hero: { mp4: null, webm: null, mobile: null, poster: null },
+    audience: [],
+    legal: { notice: null, privacy: null, cookies: null },
+  };
+}
+
 export async function getSiteSettings(lang: Lang): Promise<ServiceResult<SiteSettings>> {
   const res = await run((db) => db.from('site_settings').select('*').limit(1).maybeSingle());
-  return res.error ? res : success(mapSettings(res.data, lang));
+  if (res.error) return success(localSettings(lang));
+  const settings = mapSettings(res.data, lang);
+  const fallback = localSettings(lang);
+  // Fusion par réseau : les URLs saisies dans l'admin priment sur le même réseau,
+  // les comptes locaux restent affichés pour les réseaux non renseignés.
+  const socials = new Map<string, SocialLink>();
+  for (const s of fallback.socials) socials.set(s.network, s);
+  for (const s of settings.socials) socials.set(s.network, s);
+  return success({
+    ...settings,
+    socials: [...socials.values()],
+    // Idem pour le nom de la salle : « Aura Gym » tant qu'aucun nom réel n'est publié.
+    gym: { ...settings.gym, name: settings.gym.name ?? fallback.gym.name },
+  });
 }

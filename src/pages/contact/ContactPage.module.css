@@ -56,25 +56,6 @@ a.detailValue:hover {
   margin-top: var(--space-2);
 }
 
-.social {
-  display: grid;
-  place-items: center;
-  min-width: 2.75rem;
-  height: 2.75rem;
-  padding-inline: var(--space-2);
-  border: 1px solid var(--line-strong);
-  color: var(--grey-300);
-  font-size: var(--fs-base);
-  transition:
-    color var(--dur-fast) ease,
-    border-color var(--dur-fast) ease;
-}
-
-.social:hover {
-  color: var(--white);
-  border-color: var(--red-600);
-}
-
 .noDetails {
   color: var(--grey-300);
 }

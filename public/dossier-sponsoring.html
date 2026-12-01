@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Dossier de partnering — Paul La Légende</title>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --black-800: #141414;
+    --white: #f5f5f5;
+    --grey-300: #a3a3a3;
+    --line: #2a2a2a;
+    --red: #e10600;
+    --red-400: #ff3b30;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: 'Courier New', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .display { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: 0.01em; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+  .hero .kicker { color: var(--red-400); display: flex; align-items: center; gap: 12px; }
+  .hero .kicker::before { content: ''; width: 32px; height: 1px; background: var(--red); }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; margin-top: 16px; }
+  .hero p { color: var(--grey-300); max-width: 60ch; margin-top: 20px; font-size: 1.05rem; }
+  .badge-indicatif {
+    display: inline-block; margin-top: 20px; padding: 6px 12px;
+    border: 1px solid var(--red); color: var(--red-400);
+  }
+
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+  .sec-head .num { color: var(--red-400); }
+  h2 { font-size: 1.6rem; }
+  .lead { color: var(--grey-300); max-width: 62ch; }
+
+  .univers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .univers > div { background: var(--black-800); padding: 24px; }
+  .univers h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .univers p { color: var(--grey-300); font-size: 0.95rem; }
+
+  .packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .pack { border: 1px solid var(--line); background: var(--black-800); padding: 28px; display: flex; flex-direction: column; }
+  .pack.featured { border-color: var(--red); position: relative; }
+  .pack .flag { position: absolute; top: -12px; left: 24px; background: var(--red); color: #fff; padding: 2px 10px; }
+  .pack .tier { color: var(--red-400); }
+  .pack h3 { font-size: 1.4rem; margin: 10px 0 4px; }
+  .pack .price { font-size: 1.9rem; font-weight: 700; color: var(--white); margin: 8px 0 2px; }
+  .pack .price small { font-size: 0.85rem; color: var(--grey-300); font-weight: 400; }
+  .pack .desc { color: var(--grey-300); font-size: 0.92rem; margin-bottom: 16px; }
+  .pack ul { list-style: none; display: grid; gap: 10px; margin-top: auto; }
+  .pack li { font-size: 0.92rem; color: var(--grey-300); padding-left: 22px; position: relative; }
+  .pack li::before { content: '—'; position: absolute; left: 0; color: var(--red-400); }
+
+  .partenaires { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; }
+  .partenaires img { height: 44px; width: auto; filter: grayscale(1) brightness(1.6); opacity: .8; }
+  .partenaires img:hover { filter: none; opacity: 1; }
+
+  .process { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; counter-reset: step; }
+  .process > div { border-top: 2px solid var(--red); padding-top: 14px; }
+  .process .n { color: var(--red-400); font-size: 1.6rem; }
+  .process h3 { font-size: 1.05rem; margin: 6px 0 4px; }
+  .process p { color: var(--grey-300); font-size: 0.92rem; }
+
+  .contact { text-align: center; padding: 56px 0; }
+  .contact h2 { font-size: 1.8rem; }
+  .contact p { color: var(--grey-300); margin: 12px 0 24px; }
+  .btn {
+    display: inline-block; background: var(--red); color: #fff; text-decoration: none;
+    padding: 14px 28px; font-weight: 600; letter-spacing: .04em;
+  }
+  .btn:hover { background: var(--red-400); }
+  footer { padding: 28px 0 48px; color: var(--grey-300); font-size: .85rem; text-align: center; }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .pack, .univers > div, section { border-color: #ddd; }
+    .univers > div, .pack { background: #fff; }
+    .hero p, .lead, .pack li, .pack .desc, .univers p, .process p, .contact p { color: #444; }
+    .btn { display: none; }
+    .badge-indicatif { border-color: #999; color: #555; }
+    section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker mono">Partenariats — Dossier 2026</p>
+    <h1 class="display">Devenir partenaire<br />de Paul La Légende</h1>
+    <p>
+      Boxeur professionnel, préparateur physique, commentateur sportif et conférencier :
+      un seul visage, trois univers. Associer votre marque à Paul La Légende, c’est
+      s’inscrire dans un univers d’exigence — la compétition, la transmission en
+      salle et la parole d’expert au micro.
+    </p>
+    <span class="badge-indicatif mono">Offre indicative — montants et contreparties sur validation</span>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num mono">01</span><h2 class="display">L’univers</h2></div>
+    <div class="univers">
+      <div>
+        <h3>Boxe professionnelle</h3>
+        <p>La compétition : préparation, combats, retransmissions et communauté de fans.</p>
+      </div>
+      <div>
+        <h3>Aura Gym</h3>
+        <p>La salle : un lieu de vie quotidien, des adhérents, des cours et des événements.</p>
+      </div>
+      <div>
+        <h3>Commentaire sportif</h3>
+        <p>Le micro : des événements retransmis (Life TV, RTI 3) et une expertise reconnue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num mono">02</span><h2 class="display">Les formules</h2></div>
+    <p class="lead">Trois niveaux de partnering, de 500 000 à 2 000 000 FCFA. Chaque formule peut être adaptée à vos objectifs — un budget hors grille est étudié sur demande.</p>
+    <div class="packs" style="margin-top:28px">
+
+      <div class="pack featured">
+        <span class="flag mono">Recommandé</span>
+        <p class="tier mono">Partenaire Principal</p>
+        <h3>Signature</h3>
+        <p class="price">2 000 000 <small>FCFA</small></p>
+        <p class="desc">La présence signature : votre marque au cœur de l’univers Paul La Légende.</p>
+        <ul>
+          <li>Logo en tête des pages Partenariats et Accueil</li>
+          <li>Citation et logo sur les contenus de combat et les réseaux sociaux</li>
+          <li>Activation sur les événements et galas</li>
+          <li>Invitations et hospitalité pour vos équipes</li>
+          <li>Contenu dédié : coulisses, préparation, coulisses de commentaire</li>
+          <li>Bilan de visibilité en fin de collaboration</li>
+        </ul>
+      </div>
+
+      <div class="pack">
+        <p class="tier mono">Partenaire Or</p>
+        <h3>Visibilité</h3>
+        <p class="price">1 000 000 <small>FCFA</small></p>
+        <p class="desc">Une visibilité complète sur les temps forts de la saison.</p>
+        <ul>
+          <li>Logo sur la page Partenariats</li>
+          <li>Mentions régulières sur les réseaux sociaux</li>
+          <li>Présence sur les événements et séances publiques</li>
+          <li>Contenu photo et vidéo à votre logo</li>
+        </ul>
+      </div>
+
+      <div class="pack">
+        <p class="tier mono">Partenaire Argent</p>
+        <h3>Découverte</h3>
+        <p class="price">500 000 <small>FCFA</small></p>
+        <p class="desc">Une entrée visible dans l’écosystème — idéal pour une première collaboration.</p>
+        <ul>
+          <li>Logo dans la signature des partenaires</li>
+          <li>Mention dans les publications et actualités</li>
+          <li>Visibilité digitale sur le site officiel</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num mono">03</span><h2 class="display">Ils nous font confiance</h2></div>
+    <div class="partenaires">
+      <img src="/logos/npg-gandour.png" alt="Nouvelle Parfumerie Gandour" />
+      <img src="/logos/at225.png" alt="AT225 — Assistance Technique 225" />
+      <img src="/logos/hotel-tiama.png" alt="Hôtel TIAMA Abidjan" />
+      <img src="/logos/groupe-kamah.png" alt="Groupe Kamah" />
+      <img src="/logos/venum.svg" alt="Venum" />
+      <img src="/logos/air-cote-divoire.png" alt="Air Côte d’Ivoire" />
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num mono">04</span><h2 class="display">Comment ça marche</h2></div>
+    <div class="process">
+      <div><span class="n mono">01</span><h3>Votre demande</h3><p>Formulaire en ligne ou échange direct : vos objectifs, votre budget, votre calendrier.</p></div>
+      <div><span class="n mono">02</span><h3>Étude & proposition</h3><p>L’équipe étudie votre projet et vous adresse une proposition écrite avec les contreparties.</p></div>
+      <div><span class="n mono">03</span><h3>Activation</h3><p>Calage des actions sur vos cibles : combat, événement, saison ou prise de parole.</p></div>
+      <div><span class="n mono">04</span><h3>Suivi</h3><p>Points d’étape et bilan de visibilité tout au long de la collaboration.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2 class="display">Intéressé ?</h2>
+    <p>Remplissez le formulaire de demande ou écrivez-nous : la réponse de l’équipe arrive sous quelques jours ouvrés.</p>
+    <a class="btn" href="/fr/contact">Faire une demande de partnering</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Paul La Légende — Dossier de partnering · Document indicatif, montants et contreparties confirmés sur demande.<br />
+    Contact et demande de partnering via la page Contact du site officiel.
+  </div>
+</footer>
+
+</body>
+</html>

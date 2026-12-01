@@ -70,7 +70,7 @@ export default function NewsPage() {
   return (
     <>
       <Seo title={t('pages.news.title')} description={t('pages.news.intro')} />
-      <PageHero index="06" label={t('nav.news')} title={t('pages.news.title')} intro={t('pages.news.intro')} image={PAGE_HERO_IMAGES.news} />
+      <PageHero index="05" label={t('nav.news')} title={t('pages.news.title')} intro={t('pages.news.intro')} image={PAGE_HERO_IMAGES.news} />
 
       <Section index="01" spacing="tight" aria-label={t('nav.news')}>
         <FilterBar

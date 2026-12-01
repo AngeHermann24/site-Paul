@@ -1,6 +1,6 @@
 /**
  * Test fonctionnel du formulaire de contact contre la mock API.
- * 1. ?type=gym présélectionne le chip « Paul Gym »
+ * 1. ?type=gym présélectionne le chip « Aura Gym »
  * 2. Envoi <3 s après affichage → succès simulé, aucun appel réseau (piège temporel)
  * 3. Formulaire vide (après délai) → erreurs localisées, aucun appel réseau
  * 4. Honeypot rempli → confirmation simulée, aucun appel réseau

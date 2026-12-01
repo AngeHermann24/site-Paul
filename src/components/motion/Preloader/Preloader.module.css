@@ -79,6 +79,13 @@
   background: var(--red-600);
 }
 
+.logoSub {
+  margin-top: calc(-1 * var(--space-3));
+  color: var(--grey-300);
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+
 .counter {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;

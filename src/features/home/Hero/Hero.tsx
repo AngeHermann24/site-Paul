@@ -5,6 +5,7 @@ import { useMotion } from '@/contexts/MotionContext';
 import { useGsap } from '@/hooks/useGsap';
 import { useLocalePath } from '@/hooks/useLang';
 import { HERO_MEDIA } from '@/config/media';
+import { videoEmbedUrl } from '@/utils/format';
 import { useSiteSettings } from '@/contexts/SiteSettingsContext';
 import { trackAsset } from '@/utils/assetGate';
 import { cx } from '@/utils/cx';
@@ -28,14 +29,18 @@ export function Hero({ nextId }: { nextId: string }) {
   // Médias administrables (site_settings) prioritaires, sinon configuration d'environnement.
   const settings = useSiteSettings();
   const media = {
+    videoYoutube: HERO_MEDIA.videoYoutube,
     videoMp4: settings?.hero.mp4 || HERO_MEDIA.videoMp4,
     videoWebm: settings?.hero.webm || HERO_MEDIA.videoWebm,
     videoMobileMp4: settings?.hero.mobile || HERO_MEDIA.videoMobileMp4,
     poster: settings?.hero.poster || HERO_MEDIA.poster,
   };
-  const hasVideo = Boolean(
-    media.videoMp4 || media.videoWebm || (isMobile && media.videoMobileMp4),
-  );
+  // YouTube (prioritaire) : embed sans cookies, lecture automatique muette et bouclée.
+  const ytId = media.videoYoutube ? videoEmbedUrl(media.videoYoutube)?.split('/').pop() : null;
+  const ytSrc = ytId
+    ? `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&disablekb=1&fs=0`
+    : null;
+  const hasVideo = Boolean(ytSrc || media.videoMp4 || media.videoWebm || (isMobile && media.videoMobileMp4));
   const playVideo = hasVideo && !constrainedNetwork && !reducedMotion;
   const videoSrc = isMobile && media.videoMobileMp4 ? media.videoMobileMp4 : media.videoMp4;
 
@@ -149,7 +154,15 @@ export function Hero({ nextId }: { nextId: string }) {
       <div className={styles.mediaWrap} data-hero-scroll="media" aria-hidden="true">
         <div className={styles.mediaDepth} data-depth="-24">
           <div className={styles.media} data-hero-media="">
-            {playVideo ? (
+            {playVideo && ytSrc ? (
+              <iframe
+                className={styles.ytFrame}
+                src={ytSrc}
+                title=""
+                allow="autoplay; encrypted-media; picture-in-picture"
+                tabIndex={-1}
+              />
+            ) : playVideo ? (
               <video
                 ref={video}
                 className={styles.video}
@@ -188,7 +201,7 @@ export function Hero({ nextId }: { nextId: string }) {
       <div className={styles.bottom}>
         <Container>
           <ul role="list" className={cx('mono', styles.roles)}>
-            {(['boxer', 'gymOwner', 'commentator'] as const).map((role, i) => (
+            {(['boxerPro', 'physicalPrep', 'commentator', 'speaker'] as const).map((role, i) => (
               <li key={role} className={styles.roleMask}>
                 <span data-hero-role="" className={styles.role}>
                   {i > 0 && (
@@ -207,14 +220,21 @@ export function Hero({ nextId }: { nextId: string }) {
           <Container data-depth="14" className={styles.titleDepth}>
             <h1 id="hero-title" className={cx('display', styles.title)}>
               <span className="sr-only">{t('hero.srTitle')}</span>
-              <span className={styles.letters} aria-hidden="true">
-                {LETTERS.map((l, i) => (
-                  <span key={i} className={styles.charMask}>
-                    <span data-hero-char="" className={styles.char}>
-                      {l}
+              <span className={styles.lines} aria-hidden="true">
+                <span className={styles.letters}>
+                  {LETTERS.map((l, i) => (
+                    <span key={i} className={styles.charMask}>
+                      <span data-hero-char="" className={styles.char}>
+                        {l}
+                      </span>
                     </span>
+                  ))}
+                </span>
+                <span className={styles.charMask}>
+                  <span data-hero-char="" className={cx(styles.char, styles.subtitle)}>
+                    {t('home.heroSub')}
                   </span>
-                ))}
+                </span>
               </span>
             </h1>
           </Container>

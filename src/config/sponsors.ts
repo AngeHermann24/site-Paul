@@ -14,13 +14,6 @@ export interface LocalSponsor {
 
 export const LOCAL_SPONSORS: readonly LocalSponsor[] = [
   {
-    slug: 'air-cote-divoire',
-    name: 'Air Côte d’Ivoire',
-    logo: '/logos/air-cote-divoire.png',
-    websiteUrl: 'https://www.aircotedivoire.com/',
-    tier: 'official',
-  },
-  {
     slug: 'nouvelle-parfumerie-gandour',
     name: 'Nouvelle Parfumerie Gandour',
     logo: '/logos/npg-gandour.png',
@@ -39,6 +32,27 @@ export const LOCAL_SPONSORS: readonly LocalSponsor[] = [
     name: 'Hôtel TIAMA Abidjan',
     logo: '/logos/hotel-tiama.png',
     websiteUrl: 'https://hotel.tiama.ci/',
+    tier: 'official',
+  },
+  {
+    slug: 'groupe-kamah',
+    name: 'Groupe Kamah',
+    logo: '/logos/groupe-kamah.png',
+    websiteUrl: 'https://www.groupekamah.com/',
+    tier: 'official',
+  },
+  {
+    slug: 'venum',
+    name: 'Venum',
+    logo: '/logos/venum.svg',
+    websiteUrl: 'https://www.venum.com/',
+    tier: 'official',
+  },
+  {
+    slug: 'air-cote-divoire',
+    name: 'Air Côte d’Ivoire',
+    logo: '/logos/air-cote-divoire.png',
+    websiteUrl: 'https://www.aircotedivoire.com/',
     tier: 'official',
   },
 ];

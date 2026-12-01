@@ -38,13 +38,13 @@ export default function LoginPage() {
   return (
     <div className={styles.login}>
       <Helmet>
-        <title>{t('admin.login.title')} — PAUL</title>
+        <title>{t('admin.login.title')} — Paul La Légende</title>
         <meta name="robots" content="noindex" />
       </Helmet>
       <form className={styles.loginCard} onSubmit={onSubmit}>
         <div>
           <p className={styles.loginBrand}>
-            PAUL<span>.</span>
+            PAUL LA LÉGENDE<span>.</span>
           </p>
           <p className={cx('mono', styles.loginSub)}>{t('admin.login.sub')}</p>
         </div>

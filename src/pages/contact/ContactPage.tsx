@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { useSiteSettings, useSiteSettingsState } from '@/contexts/SiteSettingsContext';
-import type { SocialLink } from '@/services/settings';
 import { PAGE_HERO_IMAGES } from '@/config/media';
 import { cx } from '@/utils/cx';
 import { Seo } from '@/components/system/Seo/Seo';
@@ -9,18 +8,9 @@ import { Heading } from '@/components/ui/Heading/Heading';
 import { PageHero } from '@/components/ui/PageHero/PageHero';
 import { Section } from '@/components/ui/Section/Section';
 import { Skeleton } from '@/components/data/Skeleton/Skeleton';
+import { SocialBadge } from '@/components/ui/SocialBadge/SocialBadge';
 import { ContactForm } from '@/features/contact/ContactForm';
 import styles from './ContactPage.module.css';
-
-/** Monogrammes sobres des réseaux (pas d'icônes de marque dans lucide). */
-const SOCIAL_SHORT: Record<SocialLink['network'], string> = {
-  instagram: 'IG',
-  youtube: 'YT',
-  tiktok: 'TT',
-  x: 'X',
-  facebook: 'FB',
-  linkedin: 'IN',
-};
 
 export default function ContactPage() {
   const { t } = useTranslation();
@@ -37,7 +27,7 @@ export default function ContactPage() {
   return (
     <>
       <Seo title={t('pages.contact.title')} description={t('pages.contact.intro')} />
-      <PageHero index="09" label={t('nav.contact')} title={t('pages.contact.title')} intro={t('pages.contact.intro')} image={PAGE_HERO_IMAGES.contact} />
+      <PageHero index="07" label={t('nav.contact')} title={t('pages.contact.title')} intro={t('pages.contact.intro')} image={PAGE_HERO_IMAGES.contact} />
 
       <Section index="01" spacing="tight" aria-label={t('nav.contact')}>
         <div className={styles.layout}>
@@ -92,15 +82,7 @@ export default function ContactPage() {
                       <ul className={styles.socials}>
                         {settings.socials.map((s) => (
                           <li key={s.network}>
-                            <a
-                              href={s.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={cx('display', styles.social)}
-                              aria-label={t(`socials.${s.network}`)}
-                            >
-                              {SOCIAL_SHORT[s.network]}
-                            </a>
+                            <SocialBadge network={s.network} url={s.url} label={t(`socials.${s.network}`)} />
                           </li>
                         ))}
                       </ul>

@@ -7,7 +7,8 @@
 - E2E back-office : `node scripts/test-admin.mjs` (mock auth `admin@e2e.local`/`e2e-pass` — login, guard, dashboard, inbox, CRUD, réglages).
 - Tests composants : jsdom + helper maison `src/test/render.tsx` (`mount`/`click`/`keydown`/`setValue`, `act` natif) — pragma `// @vitest-environment jsdom` en tête de fichier, pas de Testing Library.
 - Audit a11y : `npm run a11y` (24 routes : h1, ordre titres, alt, labels, cibles ≥24 px) · `npm run sitemap` régénère `public/sitemap.xml` (lit `VITE_SITE_URL`).
-- Après toute modification SQL : `npm run db:test` puis `npm run db:types`, et répercuter les CHECK dans `src/types/domain.ts`. Nouvelle table = grants explicites + RLS.
+- Après toute modification SQL : `npm run db:test` puis `npm run db:types`, et répercuter les CHECK dans `src/types/domain.ts`. Nouvelle table = grants explicites + RLS. Puis `npm run db:pull` pour régénérer `prisma/schema.prisma`.
+- Prisma (devDep, v7) sert à la **gestion du schéma uniquement** — la base et les données restent Supabase/PGlite. `npm run db:pull` (script `scripts/prisma-pull.mjs`) introspecte PGlite+migrations via `@electric-sql/pglite-socket` et exécute `prisma db pull` (sans clé). Pour introspecter la **vraie base** : renseigner `DATABASE_URL` (chaîne Postgres Session pooler, voir `docs/SETUP.md` § 8) dans `.env.local` — `prisma.config.ts` la charge via `process.loadEnvFile` — puis `npx prisma db pull` / `npx prisma studio`. Pas de `@prisma/client` : le runtime données reste `supabase-js`.
 - Accès données uniquement via `src/services/*` (jamais de `supabase.from` dans les composants).
 - CSS Modules uniquement, classes en camelCase sans chiffre (`localsConvention: camelCaseOnly`).
 - Ne pas committer : l'utilisateur committe lui-même.

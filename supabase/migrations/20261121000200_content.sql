@@ -190,7 +190,7 @@ create table public.performance_contents (
 
 create index performance_public_idx on public.performance_contents (status, category, sort_order);
 
--- Paul Gym ---------------------------------------------------------------
+-- Aura Gym ----------------------------------------------------------------
 create table public.gym_services (
   id                uuid primary key default gen_random_uuid(),
   slug              text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
@@ -523,7 +523,7 @@ create index sponsors_package_idx on public.sponsors (package_id);
 create table public.site_settings (
   id                      uuid primary key default gen_random_uuid(),
   singleton               boolean not null default true unique check (singleton),
-  site_name               text not null default 'PAUL',
+  site_name               text not null default 'Paul La Légende',
   enabled_languages       text[] not null default '{fr,en}' check (enabled_languages <@ array['fr', 'en']::text[] and cardinality(enabled_languages) > 0),
   contact_email           text check (contact_email is null or contact_email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
   contact_phone           text check (char_length(contact_phone) <= 40),

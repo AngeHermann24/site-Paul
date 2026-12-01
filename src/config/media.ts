@@ -24,7 +24,7 @@ export const LOCAL_IMAGES = {
     category: 'portrait',
     width: 854,
     height: 1280,
-    alt: { fr: 'Paul en garde, gants rouges et noirs, face à l’objectif', en: 'Paul in guard, red and black gloves, facing the camera' },
+    alt: { fr: 'Paul La Légende en garde, gants rouges et noirs, face à l’objectif', en: 'Paul La Légende in guard, red and black gloves, facing the camera' },
   },
   victoire: {
     id: 'local-victoire',
@@ -32,7 +32,7 @@ export const LOCAL_IMAGES = {
     category: 'portrait',
     width: 854,
     height: 1280,
-    alt: { fr: 'Paul de dos, le poing levé', en: 'Paul from behind, fist raised' },
+    alt: { fr: 'Paul La Légende de dos, le poing levé', en: 'Paul La Légende from behind, fist raised' },
   },
   garde: {
     id: 'local-garde',
@@ -40,7 +40,7 @@ export const LOCAL_IMAGES = {
     category: 'training',
     width: 854,
     height: 1280,
-    alt: { fr: 'Paul de profil en garde', en: 'Paul in profile, in guard' },
+    alt: { fr: 'Paul La Légende de profil en garde', en: 'Paul La Légende in profile, in guard' },
   },
   gym: {
     id: 'local-gym',
@@ -48,7 +48,7 @@ export const LOCAL_IMAGES = {
     category: 'gym',
     width: 1080,
     height: 1028,
-    alt: { fr: 'Paul à la salle avec sa ceinture WAKO PRO', en: 'Paul at the gym with his WAKO PRO belt' },
+    alt: { fr: 'Paul La Légende à la salle avec sa ceinture WAKO PRO', en: 'Paul La Légende at the gym with his WAKO PRO belt' },
   },
   sacFrappe: {
     id: 'local-sac-frappe',
@@ -56,7 +56,7 @@ export const LOCAL_IMAGES = {
     category: 'training',
     width: 1024,
     height: 970,
-    alt: { fr: 'Paul frappe le sac à la salle, gants blancs', en: 'Paul hitting the heavy bag at the gym, white gloves' },
+    alt: { fr: 'Paul La Légende frappe le sac à la salle, gants blancs', en: 'Paul La Légende hitting the heavy bag at the gym, white gloves' },
   },
   gantObjectif: {
     id: 'local-gant-objectif',
@@ -64,7 +64,7 @@ export const LOCAL_IMAGES = {
     category: 'training',
     width: 1024,
     height: 970,
-    alt: { fr: 'Paul tend son gant blanc vers l’objectif', en: 'Paul pushing his white glove toward the camera' },
+    alt: { fr: 'Paul La Légende tend son gant blanc vers l’objectif', en: 'Paul La Légende pushing his white glove toward the camera' },
   },
   trone: {
     id: 'local-trone',
@@ -72,7 +72,7 @@ export const LOCAL_IMAGES = {
     category: 'event',
     width: 1024,
     height: 682,
-    alt: { fr: 'Paul assis sur un trône avec sa ceinture, recevant un certificat', en: 'Paul seated on a throne with his belt, receiving a certificate' },
+    alt: { fr: 'Paul La Légende assis sur un trône avec sa ceinture, recevant un certificat', en: 'Paul La Légende seated on a throne with his belt, receiving a certificate' },
   },
   salleCeinture: {
     id: 'local-salle-ceinture',
@@ -80,13 +80,14 @@ export const LOCAL_IMAGES = {
     category: 'gym',
     width: 1024,
     height: 995,
-    alt: { fr: 'Paul à genou entre deux sacs de frappe, ceinture WAKO PRO à la main', en: 'Paul kneeling between two heavy bags, holding his WAKO PRO belt' },
+    alt: { fr: 'Paul La Légende à genou entre deux sacs de frappe, ceinture WAKO PRO à la main', en: 'Paul La Légende kneeling between two heavy bags, holding his WAKO PRO belt' },
   },
 } as const satisfies Record<string, LocalImage>;
 
 /** Photo d'ambiance de l'en-tête de chaque page interne (`position` = cadrage CSS `object-position`). */
 export const PAGE_HERO_IMAGES = {
   champion: { src: LOCAL_IMAGES.victoire.src, position: 'center 20%' },
+  coach: { src: LOCAL_IMAGES.sacFrappe.src, position: '40% 30%' },
   fights: { src: LOCAL_IMAGES.garde.src, position: 'center 25%' },
   performance: { src: LOCAL_IMAGES.sacFrappe.src, position: '40% 30%' },
   gym: { src: LOCAL_IMAGES.salleCeinture.src, position: 'center 30%' },
@@ -99,6 +100,8 @@ export const PAGE_HERO_IMAGES = {
 
 /** Médias du hero : variables `VITE_HERO_*` si définies, sinon fichiers versionnés de `public/media/`. */
 export const HERO_MEDIA = {
+  /** Vidéo YouTube de fond (prioritaire sur les fichiers mp4/webm quand renseignée). */
+  videoYoutube: read(import.meta.env.VITE_HERO_VIDEO_YOUTUBE) || 'https://www.youtube.com/shorts/nr60Hk2lz1c',
   videoMp4: read(import.meta.env.VITE_HERO_VIDEO_MP4),
   videoWebm: read(import.meta.env.VITE_HERO_VIDEO_WEBM),
   videoMobileMp4: read(import.meta.env.VITE_HERO_VIDEO_MOBILE_MP4) || '/media/hero-mobile.mp4',

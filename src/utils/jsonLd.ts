@@ -10,9 +10,9 @@ export function personJsonLd(profile: Profile | null, settings: SiteSettings | n
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: profile?.displayName ?? 'PAUL',
+    name: profile?.displayName ?? 'PAUL LA LÉGENDE',
     url: origin(),
-    jobTitle: ['Boxer', 'Gym owner', 'Sports commentator'],
+    jobTitle: ['Boxer', 'Physical trainer', 'Sports commentator', 'Speaker'],
   };
   if (profile?.fullName) data.alternateName = profile.fullName;
   if (profile?.nationality) data.nationality = profile.nationality;
@@ -23,12 +23,12 @@ export function personJsonLd(profile: Profile | null, settings: SiteSettings | n
   return data;
 }
 
-/** JSON-LD SportsOrganization (Paul Gym) : adresse uniquement si renseignée. */
+/** JSON-LD SportsOrganization (Aura Gym) : adresse uniquement si renseignée. */
 export function gymJsonLd(settings: SiteSettings | null, pageUrl: string): Record<string, unknown> {
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'SportsOrganization',
-    name: settings?.gym.name ?? 'Paul Gym',
+    name: settings?.gym.name ?? 'Aura Gym',
     url: pageUrl,
     sport: 'Boxing',
   };
@@ -61,7 +61,7 @@ export function articleJsonLd(
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     image: article.cover ? [article.cover.url] : undefined,
-    author: article.authorName ? { '@type': 'Person', name: article.authorName } : { '@type': 'Organization', name: 'PAUL' },
+    author: article.authorName ? { '@type': 'Person', name: article.authorName } : { '@type': 'Organization', name: 'PAUL LA LÉGENDE' },
     mainEntityOfPage: pageUrl,
   };
 }

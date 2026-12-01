@@ -2,7 +2,7 @@
  * Contenus éditoriaux simples : palmarès, performance, gym, commentateur.
  * Tous filtrés sur `status = published` (doublé par la RLS) et hors DEMO en production.
  */
-import { GYM_CLASSES } from '@/config/gym';
+import { GYM_CLASSES, LOCAL_COACHING_SERVICES } from '@/config/gym';
 import { LOCAL_ACHIEVEMENTS } from '@/config/profile';
 import { publicStorageUrl } from '@/integrations/supabase/client';
 import type { Lang } from '@/routes/paths';
@@ -171,6 +171,21 @@ export async function listGymServices(lang: Lang, kind?: GymServiceKind): Promis
     if (kind) q = q.eq('kind', kind);
     return q.order('sort_order');
   });
+  // Prestations de coaching (kind `service`) : repli local quand rien de réel n'est publié.
+  const realServices = res.error ? [] : res.data.filter((r) => !r.is_demo);
+  if (kind === 'service' && realServices.length === 0) {
+    return success(
+      LOCAL_COACHING_SERVICES.map((s) => ({
+        id: s.id,
+        slug: s.id,
+        kind: 'service' as const,
+        title: s.title[lang],
+        description: s.description[lang],
+        level: 'all' as Level,
+        image: null,
+      })),
+    );
+  }
   if (res.error) return res;
   return success(
     res.data.map((r) => ({

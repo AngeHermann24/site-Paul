@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Check } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { useSiteSettings } from '@/contexts/SiteSettingsContext';
 import { useLang } from '@/hooks/useLang';
 import { useServiceQuery } from '@/hooks/useServiceQuery';
@@ -35,7 +35,7 @@ export default function SponsorsPage() {
   return (
     <>
       <Seo title={t('pages.sponsors.title')} description={t('pages.sponsors.intro')} />
-      <PageHero index="08" label={t('nav.sponsors')} title={t('pages.sponsors.title')} intro={t('pages.sponsors.intro')} image={PAGE_HERO_IMAGES.sponsors} />
+      <PageHero index="06" label={t('nav.sponsors')} title={t('pages.sponsors.title')} intro={t('pages.sponsors.intro')} image={PAGE_HERO_IMAGES.sponsors} />
 
       {/* 01 — Introduction */}
       <Section index="01" label={t('sponsorsPage.introLabel')} spacing="tight" aria-labelledby="sp-intro">
@@ -157,6 +157,13 @@ export default function SponsorsPage() {
             );
           }}
         </DataState>
+        <p className={cx('mono', styles.packagesNote)}>{t('sponsorsPage.packagesNote')}</p>
+        <div className={styles.dossier}>
+          <p className={styles.dossierLead}>{t('sponsorsPage.dossierLead')}</p>
+          <Button href="/dossier-sponsoring.html" variant="ghost" icon={<ArrowUpRight size={16} aria-hidden="true" />}>
+            {t('sponsorsPage.dossierCta')}
+          </Button>
+        </div>
       </Section>
 
       {/* 06 — Sponsors actuels */}

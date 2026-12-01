@@ -72,6 +72,9 @@ export async function fetchAdminRole(userId: string): Promise<AdminRole | null> 
 export interface AdminListParams {
   search?: string;
   searchCols?: readonly string[];
+  /** Filtre `col ilike 'prefix.%'` (liste déroulante par groupe). */
+  prefix?: string;
+  prefixCol?: string;
   order?: string;
   ascending?: boolean;
   offset?: number;
@@ -92,6 +95,9 @@ export async function adminList(table: string, params: AdminListParams = {}): Pr
     if (params.search && params.searchCols?.length) {
       const esc = params.search.replace(/[%,()]/g, ' ');
       q = q.or(params.searchCols.map((c) => `${c}.ilike.*${esc}*`).join(','));
+    }
+    if (params.prefix && params.prefixCol) {
+      q = q.ilike(params.prefixCol as never, `${params.prefix.replace(/[%_]/g, '')}.%` as never);
     }
     if (params.limit) q = q.range(params.offset ?? 0, (params.offset ?? 0) + params.limit - 1);
     const { data, count, error } = await q;

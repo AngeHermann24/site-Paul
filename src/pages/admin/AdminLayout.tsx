@@ -45,10 +45,10 @@ export default function AdminLayout() {
   const groups = GROUP_ORDER.map((g) => ({ group: g, items: RESOURCES.filter((r) => r.group === g && (!r.ownerOnly || role === 'owner')) })).filter((s) => s.items.length > 0);
 
   return (
-    <div className={styles.shell}>
+    <div className={styles.shell} data-lenis-prevent="">
       <aside className={styles.sidebar}>
         <NavLink to="/admin" end className={styles.brand}>
-          PAUL<span>.</span>
+          PAUL LA LÉGENDE<span>.</span>
         </NavLink>
         <nav className={styles.navGroup} aria-label="Admin">
           <NavLink to="/admin" end className={({ isActive }) => cx(styles.navLink, isActive && styles.navLinkActive)}>

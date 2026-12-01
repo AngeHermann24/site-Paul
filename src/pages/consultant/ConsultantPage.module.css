@@ -2,6 +2,61 @@
   margin-bottom: var(--space-7);
 }
 
+/* Sous-catégories : Commentateur sportif / Conférencier */
+.categoryHead {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.categoryTitle {
+  color: var(--red-600);
+}
+
+.subBlock {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-7);
+  border-top: 1px solid var(--line);
+}
+
+.subLabel {
+  color: var(--grey-300);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.speakerText {
+  max-width: 68ch;
+  font-size: var(--fs-md);
+}
+
+/* Interventions du conférencier */
+.interventions {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-6) var(--space-8);
+}
+
+.intervention {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.interventionTitle {
+  font-size: var(--fs-lg);
+}
+
+.interventionDesc {
+  color: var(--grey-300);
+  font-size: var(--fs-sm);
+  max-width: 56ch;
+}
+
 /* 01 — Présentation */
 .presentation {
   display: grid;

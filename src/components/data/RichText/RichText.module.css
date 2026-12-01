@@ -72,3 +72,14 @@
 .rich a:hover {
   color: var(--red-400);
 }
+
+.rich figure {
+  margin: 0;
+}
+
+.rich figure img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--black-800);
+}

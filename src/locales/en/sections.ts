@@ -13,7 +13,9 @@ type Sections = Pick<
   | 'fightsPage'
   | 'performancePage'
   | 'gymPage'
+  | 'coachPage'
   | 'commentatorPage'
+  | 'consultantPage'
   | 'newsPage'
   | 'mediaPage'
   | 'sponsorsPage'
@@ -101,13 +103,13 @@ const sections: Sections = {
       press: 'Press',
     },
     sponsorTier: {
-      main: 'Main sponsor',
+      main: 'Main partner',
       gold: 'Gold',
       silver: 'Silver',
       official: 'Official partner',
       technical: 'Technical partner',
       media: 'Media partner',
-      event: 'Event sponsor',
+      event: 'Event partner',
     },
     days: { '1': 'Monday', '2': 'Tuesday', '3': 'Wednesday', '4': 'Thursday', '5': 'Friday', '6': 'Saturday', '7': 'Sunday' },
     status: { draft: 'Draft', published: 'Published', archived: 'Archived' },
@@ -212,9 +214,9 @@ const sections: Sections = {
     fightsLabel: 'In the ring',
     galleryLabel: 'Gallery',
     galleryTitle: 'In\nthe frame.',
-    gymLabel: 'Paul Gym',
+    gymLabel: 'Aura Gym',
     gymTitle: 'The gym\nforges character.',
-    gymBody: 'Disciplines, classes, coaches and memberships: everything that makes Paul Gym, in one place.',
+    gymBody: 'Disciplines, classes, coaches and memberships: everything that makes Aura Gym, in one place.',
     commentatorLabel: 'On the mic',
     commentatorTitle: 'Reading the fight\nfrom the inside.',
     commentatorBody: 'Experience, events called, services: the voice of the ring for event organisers.',
@@ -243,6 +245,15 @@ const sections: Sections = {
     height: 'Height',
     reach: 'Reach',
     stanceValues: { orthodox: 'Orthodox', southpaw: 'Southpaw', switch: 'Switch' },
+    disciplines: 'Disciplines',
+    disciplinesLead: 'A journey forged across three disciplines — English boxing remains his current discipline.',
+    currentBadge: 'Current discipline',
+    dTitles: 'Titles',
+    dBelt: 'Belt',
+    dStats: 'Statistics',
+    dResults: 'Results',
+    boxrecNote: 'External reference: BoxRec — the platform does not list all of Paul’s fights; not all his bouts appear on BoxRec.',
+    boxrecCta: 'View BoxRec profile',
   },
   fightsPage: {
     record: 'Career record',
@@ -273,17 +284,34 @@ const sections: Sections = {
     joinBody: 'Send a request: the team will get back to you for a first class. No online payment.',
     noSchedule: 'Schedule coming soon.',
   },
+  coachPage: {
+    services: 'Coaching services',
+    servicesLead: 'Three coaching formats, from home sessions to Aura Gym.',
+    bookCta: 'Request a session',
+    videos: 'Videos',
+    videosLead: 'Training sessions and coaching in pictures.',
+  },
   commentatorPage: {
     presentation: 'Introduction',
-    events: 'Events called',
+    events: 'Competitions called',
     disciplines: 'Disciplines',
     media: 'Highlights',
     listen: 'Listen',
     watch: 'Watch',
     references: 'References',
     services: 'Services',
-    book: 'Book Paul',
+    book: 'Book Paul La Légende',
     bookBody: 'Fight night, TV or streaming broadcast, corporate event: tell us about your project.',
+  },
+  consultantPage: {
+    catCommentator: 'Sports commentator',
+    catCommentatorLead: 'Combat-sports expertise shared on the biggest stages of African television.',
+    catSpeaker: 'Speaker',
+    catSpeakerLead: 'One voice, one journey: discipline, resilience and excellence on every stage.',
+    activities: 'Activities',
+    presentation: 'Introduction',
+    interventions: 'Engagement formats',
+    speakerServices: 'Services offered',
   },
   newsPage: {
     loadMore: 'Load more',
@@ -305,12 +333,15 @@ const sections: Sections = {
     next: 'Next',
     counter: '{{current}} / {{total}}',
     loadMore: 'More media',
+    onAir: 'On air',
+    onAirLead: 'TV and radio appearances.',
+    visit: 'View',
   },
   sponsorsPage: {
     introLabel: 'Partnerships',
     introTitle: 'One partner,\nthree rings.',
     introBody:
-      'Partnering with Paul means joining a world of high standards: competition, coaching in the gym and expert insight on the mic.',
+      'Partnering with Paul La Légende means joining a world of high standards: competition, coaching in the gym and expert insight on the mic.',
     universe: 'The universe',
     universeItems: {
       boxing: 'Competition: fight camps, fights, media and a fan community.',
@@ -328,26 +359,29 @@ const sections: Sections = {
       hospitality: { title: 'Hospitality', body: 'Invitations, experiences and exclusive moments for your clients and teams.' },
     },
     packages: 'Packages',
+    packagesNote: 'Indicative prices in FCFA — every deliverable is confirmed in the proposal.',
     benefits: 'What you get',
+    dossierLead: 'All the details in the full partnership dossier.',
+    dossierCta: 'Open the partnership dossier',
     current: 'They trust us',
     noPackages: 'Packages are tailor-made: let’s talk about your goals.',
     faq: 'FAQ',
     faqItems: {
       process: {
         q: 'How does a partnership request work?',
-        a: 'Fill in the form; the team reviews your request, gets back to you for a call, then sends a tailored proposal.',
+        a: 'Fill in the request form (or write to us): the team reviews your project, gets back to you for a call, then sends a written proposal with the deliverables. The partnership dossier details the packages.',
       },
       budget: {
-        q: 'Is there a minimum budget?',
-        a: 'Every partnership is assessed against your goals. Share a range, or choose “undisclosed”.',
+        q: 'What budget should we plan for?',
+        a: 'The packages shown range from 500,000 to 2,000,000 FCFA. Any other budget is considered: share a range or choose “tailor-made”.',
       },
       duration: {
         q: 'How long does a partnership last?',
-        a: 'One-off (a single event) or a full season: we define the duration together.',
+        a: 'The duration is set around your goals: a one-off activation (a fight, an event) or a full-season collaboration. It is defined in the proposal.',
       },
       activities: {
         q: 'Can we support a single activity?',
-        a: 'Yes: boxing, the gym or commentary, separately or together.',
+        a: 'Yes: professional boxing, Aura Gym or sports commentary, separately or together, depending on your targets.',
       },
     },
     formTitle: 'Propose a partnership',
@@ -468,7 +502,7 @@ const sections: Sections = {
     },
     activityItems: {
       boxing: 'Boxing / competition',
-      gym: 'Paul Gym',
+      gym: 'Aura Gym',
       commentary: 'Sports commentary',
     },
     objectives: {
@@ -507,7 +541,7 @@ const sections: Sections = {
     address: 'Address',
     socials: 'Social',
     formTitle: 'Write to us',
-    formBody: 'The team replies within a few business days. A dedicated sponsorship form is coming very soon.',
+    formBody: 'The team replies within a few business days. For partnerships, use the dedicated form on the Partnerships page.',
     noDetails: 'Contact details published soon.',
     chooseType: 'Your request is about',
     types: {
@@ -515,8 +549,8 @@ const sections: Sections = {
       collaboration: 'Collaboration',
       booking: 'Commentator booking',
       media: 'Media / press',
-      sponsorship: 'Sponsorship',
-      gym: 'Paul Gym',
+      sponsorship: 'Partnership',
+      gym: 'Aura Gym',
       other: 'Other',
     },
   },
@@ -530,6 +564,7 @@ const sections: Sections = {
     x: 'X',
     facebook: 'Facebook',
     linkedin: 'LinkedIn',
+    linktree: 'Linktree',
   },
   admin: {
     loading: 'Loading…',
@@ -539,7 +574,7 @@ const sections: Sections = {
     richtextHint: 'Markdown: **bold**, *italic*, # headings, - lists, [link](https://…)',
     login: {
       title: 'Back office',
-      sub: 'Restricted to the PAUL team. Access controlled by the database (admin_users).',
+      sub: 'Restricted to the Paul La Légende team. Access controlled by the database (admin_users).',
       email: 'Email',
       password: 'Password',
       submit: 'Sign in',
@@ -559,10 +594,10 @@ const sections: Sections = {
         fights: 'Fights',
         news: 'News',
         performance: 'Performance',
-        gym: 'Paul Gym',
+        gym: 'Aura Gym',
         commentary: 'Commentary',
         media: 'Media',
-        sponsors: 'Sponsors',
+        sponsors: 'Partners',
         site: 'Site',
       },
     },
@@ -578,7 +613,7 @@ const sections: Sections = {
     },
     req: {
       title: 'Requests',
-      tabs: { contact: 'Contact', gym: 'Gym signups', booking: 'Booking', sponsorship: 'Sponsorship' },
+      tabs: { contact: 'Contact', gym: 'Gym signups', booking: 'Booking', sponsorship: 'Partnership' },
       all: 'All statuses',
       empty: 'No requests.',
       detail: 'Request details',
@@ -602,6 +637,7 @@ const sections: Sections = {
     list: {
       new: 'New',
       search: 'Search…',
+      all: 'All groups',
       empty: 'No entries.',
       results: '{{count}} result(s)',
       prev: '← Previous',

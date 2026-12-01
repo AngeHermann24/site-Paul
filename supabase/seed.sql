@@ -19,7 +19,7 @@
 
 insert into public.profiles (slug, display_name, headline_fr, headline_en, bio_short_fr, bio_short_en, status, is_demo)
 values (
-  'paul', 'PAUL',
+  'paul', 'PAUL LA LÉGENDE',
   '[DEMO] Titre d''accroche à remplir dans l''admin', '[DEMO] Headline to fill in the admin',
   '[DEMO] Courte biographie fictive pour tester la mise en page.', '[DEMO] Short placeholder biography to test the layout.',
   'published', true

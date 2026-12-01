@@ -2,9 +2,9 @@
  * Test fonctionnel des formulaires gym / booking / sponsoring contre la mock API
  * (Edge Function `submit-request` simulée, insertion en « service_role »).
  *
- * 1. /fr/gym : formulaire d'inscription → envoi légitime → POST function 200 + confirmation
- * 2. /fr/commentateur : formulaire de booking → idem
- * 3. /fr/sponsors : parcours 5 étapes → validation bloquante à l'étape 1,
+ * 1. /fr/coach : formulaire d'inscription → envoi légitime → POST function 200 + confirmation
+ * 2. /fr/consultant : formulaire de booking → idem
+ * 3. /fr/partenariat : parcours 5 étapes → validation bloquante à l'étape 1,
  *    pièce jointe PDF → upload signé vers /storage/v1/object/upload/sign/… → confirmation
  *
  * Prérequis : `npm run dev:e2e` (VITE_SUBMIT_FUNCTION=true).
@@ -42,7 +42,7 @@ const consent = (scope) => scope.locator('input[type=checkbox]:not(.sr-only)');
 const confirmation = () => page.locator('[role=status]').count();
 
 // ------------------------------------------------------------------ 1. Gym
-await page.goto(`${BASE}/fr/gym`, { waitUntil: 'networkidle' });
+await page.goto(`${BASE}/fr/coach`, { waitUntil: 'networkidle' });
 const gymForm = page.locator('form').last();
 await gymForm.waitFor({ timeout: 15000 });
 await page.waitForTimeout(3400); // délai anti-spam
@@ -61,7 +61,7 @@ check('gym → confirmation', (await confirmation()) === 1);
 check('gym → POST function', fnCalls === 1 && fnStatuses.at(-1) === 'POST:200', fnStatuses.join(', '));
 
 // ------------------------------------------------------------------ 2. Booking commentateur
-await page.goto(`${BASE}/fr/commentateur`, { waitUntil: 'networkidle' });
+await page.goto(`${BASE}/fr/consultant`, { waitUntil: 'networkidle' });
 const bookingForm = page.locator('form').last();
 await bookingForm.waitFor({ timeout: 15000 });
 await page.waitForTimeout(3400);
@@ -78,7 +78,7 @@ check('booking → confirmation', (await confirmation()) === 1);
 check('booking → POST function', fnCalls === 2 && fnStatuses.at(-1) === 'POST:200', fnStatuses.join(', '));
 
 // ------------------------------------------------------------------ 3. Sponsoring (5 étapes)
-await page.goto(`${BASE}/fr/sponsors`, { waitUntil: 'networkidle' });
+await page.goto(`${BASE}/fr/partenariat`, { waitUntil: 'networkidle' });
 const spForm = page.locator('form').last();
 await spForm.waitFor({ timeout: 15000 });
 await page.waitForTimeout(3400);
@@ -86,8 +86,8 @@ await page.waitForTimeout(3400);
 // Étape 1 (entreprise) : tenter de continuer à vide → erreur bloquante, aucun appel.
 await spForm.locator('button', { hasText: 'Continuer' }).click();
 await page.waitForSelector('[role=alert]', { timeout: 5000 }).catch(() => null);
-check('sponsors étape 1 vide → erreurs localisées', (await page.locator('[role=alert]').count()) >= 1);
-check('sponsors étape 1 vide → aucun POST', fnCalls === 2);
+check('partenariat étape 1 vide → erreurs localisées', (await page.locator('[role=alert]').count()) >= 1);
+check('partenariat étape 1 vide → aucun POST', fnCalls === 2);
 
 await spForm.getByLabel('Nom de l’entreprise').fill('Acme Corp');
 await spForm.locator('input[type=file]').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47]) });
@@ -112,9 +112,9 @@ await spForm.locator('button', { hasText: 'Continuer' }).click();
 await consent(spForm).check();
 await spForm.locator('button[type=submit]').click();
 await page.waitForSelector('[role=status]', { timeout: 10000 }).catch(() => null);
-check('sponsors → confirmation', (await confirmation()) === 1);
-check('sponsors → POST function', fnCalls === 3 && fnStatuses.at(-1) === 'POST:200', fnStatuses.join(', '));
-check('sponsors → uploads signés (logo + pièce jointe)', uploads === 2, `${uploads} upload(s)`);
+check('partenariat → confirmation', (await confirmation()) === 1);
+check('partenariat → POST function', fnCalls === 3 && fnStatuses.at(-1) === 'POST:200', fnStatuses.join(', '));
+check('partenariat → uploads signés (logo + pièce jointe)', uploads === 2, `${uploads} upload(s)`);
 
 await browser.close();
 console.log(fails.length ? `\n${fails.length} échec(s)` : '\nTous les tests des formulaires passent.');

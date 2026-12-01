@@ -14,7 +14,7 @@ const executablePath = [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
 ].find((p) => existsSync(p));
 
-const ROUTES = ['', 'champion', 'combats', 'performance', 'gym', 'commentateur', 'actualites', 'medias', 'sponsors', 'contact', 'mentions-legales', 'route-inexistante'];
+const ROUTES = ['', 'champion', 'coach', 'consultant', 'actualites', 'medias', 'partenariat', 'contact', 'mentions-legales', 'route-inexistante'];
 
 const browser = await chromium.launch({ executablePath });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });

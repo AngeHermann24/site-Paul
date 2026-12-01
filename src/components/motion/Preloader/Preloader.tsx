@@ -108,6 +108,7 @@ function PreloaderView({ onUnmount }: { onUnmount: () => void }) {
           <span className={cx('display', styles.logo)}>
             PAUL<span className={styles.mark} />
           </span>
+          <span className={cx('mono', styles.logoSub)}>LA LÉGENDE</span>
           <span className={styles.counter}>
             <span ref={counter}>00</span>
           </span>

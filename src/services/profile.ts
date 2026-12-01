@@ -37,7 +37,7 @@ function localProfile(lang: Lang): Profile {
     bio: p.bio[lang],
     beginnings: null,
     journey: null,
-    philosophy: null,
+    philosophy: p.philosophy[lang],
     discipline: p.discipline[lang],
     commentatorBio: p.commentatorBio[lang],
     nationality: null,

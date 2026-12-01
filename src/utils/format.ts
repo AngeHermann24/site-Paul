@@ -37,13 +37,17 @@ export function daysUntil(iso: string): number {
   return Math.round((target - utcToday) / 86_400_000);
 }
 
-/** Extrait l'identifiant d'une vidéo YouTube / Vimeo pour un lecteur intégré sans cookies tiers. */
+/** Extrait l'identifiant d'une vidéo YouTube / Vimeo / Facebook pour un lecteur intégré sans cookies tiers. */
 export function videoEmbedUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
   if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}?dnt=1`;
+  // Lecteur officiel Facebook (plugin vidéo) — les URL fb.watch restent des liens externes.
+  if (/^https?:\/\/(?:www\.|m\.)?facebook\.com\//.test(url)) {
+    return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`;
+  }
   return null;
 }
 
